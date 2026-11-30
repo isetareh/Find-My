@@ -58,7 +58,7 @@ Physical item handover and ownership verification take place outside the applica
 
 - **FR8 — Listing Validation and Initialization:** The system shall validate all required listing fields according to the following rules:
 
-  - `title`: Required; 3 to 100 characters after trimming leading and trailing whitespace.
+  - `title`: Required; 5 to 100 characters after trimming leading and trailing whitespace.
   - `description`: Required; 1 to 500 characters after trimming leading and trailing whitespace.
   - `category`: Required; must be one of the predefined categories:
     `Electronics`, `Documents`, `Clothing`, `Accessories`, or `Other`.
