@@ -69,5 +69,13 @@
     return data;
   }
 
-  return { toEn, toFa, g2j, todayJalali, rules, validateListing };
+  return {
+    toEn,
+    toFa,
+    g2j,
+    todayJalali,
+    rules,
+    validateListing,
+    assertValidListing
+  };
 });
