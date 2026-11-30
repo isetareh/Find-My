@@ -1,0 +1,8 @@
+{
+  "name": "find-my",
+  "version": "1.0.0",
+  "description": "فرم ثبت آگهی گم‌شده / پیداشده",
+  "scripts": {
+    "test": "node --test"
+  }
+}
