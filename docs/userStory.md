@@ -9,7 +9,7 @@
 
 To maintain consistency across all user stories and test suites, listing reports enforce the following rules:
 
-- **Title (`title`):** Required, 3 to 100 characters after trimming leading and trailing whitespace.
+- **Title (`title`):** Required, 5 to 100 characters after trimming leading and trailing whitespace.
 - **Description (`description`):** Required, 1 to 500 characters after trimming leading and trailing whitespace.
 - **Category (`category`):** Required, selected from a fixed list: `Electronics`, `Documents`, `Clothing`, `Accessories`, `Other`.
 - **Location (`location`):** Required, 2 to 100 characters after trimming leading and trailing whitespace.
