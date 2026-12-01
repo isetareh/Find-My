@@ -185,7 +185,7 @@ A single `Listing` entity is used for both lost and found listings. Contact info
 |---|---|---|---|
 | `id` | Integer, Primary Key | Required | Unique listing identifier |
 | `title` | String, 3–100 characters after trimming | Required | Listing title |
-| `description` | String, 1–500 characters after trimming | Required | Listing description |
+| `description` | String, 15–500 characters after trimming | Required | Listing description |
 | `category` | Fixed list of predefined values | Required | One of: `Electronics`, `Documents`, `Clothing`, `Accessories`, `Other`. Each value is a fixed constant; implementations may store it as an enumeration, but the displayed label must match these names. |
 | `type` | `LOST` or `FOUND` | Required | Distinguishes lost and found listings |
 | `location` | String, 2–100 characters after trimming | Required | Campus location where the item was lost or found |
