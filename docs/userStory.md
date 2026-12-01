@@ -10,7 +10,7 @@
 To maintain consistency across all user stories and test suites, listing reports enforce the following rules:
 
 - **Title (`title`):** Required, 5 to 100 characters after trimming leading and trailing whitespace.
-- **Description (`description`):** Required, 1 to 500 characters after trimming leading and trailing whitespace.
+- **Description (`description`):** Required, 15 to 500 characters after trimming leading and trailing whitespace.
 - **Category (`category`):** Required, selected from a fixed list: `Electronics`, `Documents`, `Clothing`, `Accessories`, `Other`.
 - **Location (`location`):** Required, 2 to 100 characters after trimming leading and trailing whitespace.
 - **Item Date (`item_date`):** Required, must be a valid calendar date on or before the current date. Future dates are rejected. It is separate from the automatically generated `created_at` listing timestamp.
@@ -50,7 +50,7 @@ So that other students can find my listing and contact me.
 
 1. **Success — Valid Listing:** A logged-in Student submitting valid required fields (`title`, `description`, `category`, `location`, `item_date`) creates a listing saved with `type = LOST`, `status = ACTIVE`, `is_deleted = false`, `created_at` set to the current timestamp, and `reporter_id` linked to the logged-in user.
 2. **Success — Immediate Visibility:** The new lost item listing immediately appears in active listings.
-3. **Boundary — Character Limits:** The system accepts titles of 3 to 100 characters, descriptions of 1 to 500 characters, and locations of 2 to 100 characters. Inputs outside these limits are rejected, and the listing is not saved.
+3. **Boundary — Character Limits:** The system accepts titles of 5 to 100 characters, descriptions of 15 to 500 characters, and locations of 2 to 100 characters. Inputs outside these limits are rejected, and the listing is not saved.
 4. **Boundary — Invalid / Future Date:** The system accepts today's date or any past calendar date for `item_date` and rejects invalid calendar dates or dates in the future without saving the listing.
 5. **Invalid Input — Missing Required Fields:** The system rejects submissions missing any required field (`title`, `description`, `category`, `location`, `item_date`) or containing only whitespace in required text fields. A validation error is displayed, and the listing is not saved.
 6. **Invalid Input — Invalid Category:** The system rejects submissions with a category that is not included in the predefined list.
