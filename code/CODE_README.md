@@ -75,7 +75,7 @@ node --test
 </div>
 
 ```bash
-node demo.js
+node invalidTest.js
 ```
 
 <div dir="rtl" align="right">
