@@ -27,6 +27,7 @@ class Listing {
   - status: ListingStatus
   - isDeleted: Boolean
   - createdAt: DateTime
+  - reporterId: Long
 
   + markAsReturned(): void
   + softDelete(): void
@@ -120,7 +121,7 @@ ListingService ..> ListingRepository
 ListingService ..> User
 ListingService ..> Listing
 
-StaffService ..> ListingRepository
+StaffService ..> ListingService
 StaffService ..> Listing
 
 UserRepository ..> User
