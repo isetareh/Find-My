@@ -70,7 +70,7 @@ So that its owner can find my listing and contact me.
 
 1. **Success — Valid Listing:** A logged-in Student submitting valid required fields (`title`, `description`, `category`, `location`, `item_date`) creates a listing saved with `type = FOUND`, `status = ACTIVE`, `is_deleted = false`, `created_at` set to the current timestamp, and `reporter_id` linked to the logged-in user.
 2. **Success — Immediate Visibility:** The new found item listing immediately appears in active listings.
-3. **Boundary — Character Limits:** The system accepts titles of 3 to 100 characters, descriptions of 1 to 500 characters, and locations of 2 to 100 characters. Inputs outside these limits are rejected, and the listing is not saved.
+3. **Boundary — Character Limits:** The system accepts titles of 5 to 100 characters, descriptions of 15 to 500 characters, and locations of 2 to 100 characters. Inputs outside these limits are rejected, and the listing is not saved.
 4. **Boundary — Invalid / Future Date:** The system accepts today's date or any past calendar date for `item_date` and rejects invalid calendar dates or dates in the future without saving the listing.
 5. **Invalid Input — Missing Required Fields:** The system rejects submissions missing any required field (`title`, `description`, `category`, `location`, `item_date`) or containing only whitespace in required text fields. A validation error is displayed, and the listing is not saved.
 6. **Invalid Input — Invalid Category:** The system rejects submissions with a category that is not included in the predefined list.
