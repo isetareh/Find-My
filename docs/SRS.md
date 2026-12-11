@@ -121,7 +121,7 @@ Physical item handover and ownership verification take place outside the applica
 
 - **FR22 — Mark Listing as Returned:** The system shall allow authenticated Staff members to change the status of any active listing from `ACTIVE` to `RETURNED`.
 
-- **FR23 — Already Returned Listing:** If Staff attempt to mark an already returned listing as returned, the system shall reject the operation and display an informative status error.
+- **FR23 — Already Returned Listing:** If Staff attempt to mark an already returned listing as returned, the system shall reject the operation with HTTP `409 Conflict` and display an informative status error.
 
 - **FR24 — Soft Delete Listing:** The system shall allow authenticated Staff members to remove inappropriate or invalid listings using Soft Delete. This operation shall set `is_deleted = true` without permanently deleting the database record.
 
@@ -135,7 +135,7 @@ Physical item handover and ownership verification take place outside the applica
 
 - **FR28 — Listing Ownership Restriction:** A Student attempting to change the status of another Student's listing shall be rejected with HTTP `403 Forbidden`.
 
-- **FR29 — Already Returned Listing:** If a Student attempts to mark an already returned listing as returned, the system shall reject the operation and display an informative status error.
+- **FR29 — Already Returned Listing:** If a Student attempts to mark an already returned listing as returned, the system shall reject the operation with HTTP `409 Conflict` and display an informative status error.
 
 - **FR30 — Invalid Student Status Update:** Attempts to change the status of a non-existent or soft-deleted listing shall be rejected with HTTP `404 Not Found`.
 
@@ -184,7 +184,7 @@ A single `Listing` entity is used for both lost and found listings. Contact info
 | Attribute | Type / Constraints | Required? | Description |
 |---|---|---|---|
 | `id` | Integer, Primary Key | Required | Unique listing identifier |
-| `title` | String, 3–100 characters after trimming | Required | Listing title |
+| `title` | String, 5–100 characters after trimming | Required | Listing title |
 | `description` | String, 15–500 characters after trimming | Required | Listing description |
 | `category` | Fixed list of predefined values | Required | One of: `Electronics`, `Documents`, `Clothing`, `Accessories`, `Other`. Each value is a fixed constant; implementations may store it as an enumeration, but the displayed label must match these names. |
 | `type` | `LOST` or `FOUND` | Required | Distinguishes lost and found listings |
@@ -232,7 +232,7 @@ A single `Listing` entity is used for both lost and found listings. Contact info
   2. Authenticated user without the role required for the operation (a Student attempting a Staff-only operation): HTTP `403 Forbidden`.
   3. Listing does not exist or has `is_deleted = true`: HTTP `404 Not Found`.
   4. Student does not own the listing: HTTP `403 Forbidden`.
-  5. Listing is already `RETURNED`: informative status error.
+  5. Listing is already `RETURNED`: HTTP `409 Conflict` with an informative status error.
 
 ## 8. Out of Scope
 
