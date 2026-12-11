@@ -1,6 +1,6 @@
 # Find My — Activity Diagram
 
-This activity diagram models the end-to-end workflows of **Find My** in alignment with `docs/SRS.md` and `docs/user-stories.md` (US1–US7).
+This activity diagram models the end-to-end workflows of **Find My** in alignment with `docs/SRS.md` and `docs/userStory.md` (US1–US7).
 
 ```mermaid
 flowchart TD
