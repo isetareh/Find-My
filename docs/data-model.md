@@ -84,8 +84,8 @@ Both LOST and FOUND reports are stored in this entity and are distinguished by t
 | Attribute | Data Type | Constraints | Description |
 |---|---|---|---|
 | `id` | Integer | Primary Key | Unique identifier of the listing |
-| `title` | String | Required, 3–100 characters | Title of the reported item |
-| `description` | String | Required, 1–500 characters | Description of the item |
+| `title` | String | Required, 5–100 characters | Title of the reported item |
+| `description` | String | Required, 15–500 characters | Description of the item |
 | `category` | String / Enum | Required, predefined values | Category of the reported item |
 | `type` | Enum | Required: `LOST`, `FOUND` | Specifies whether the item is lost or found |
 | `location` | String | Required, 2–100 characters | Campus location where the item was lost or found |
@@ -158,8 +158,8 @@ The system must validate listing data before saving it.
 
 | Attribute | Validation Rule |
 |---|---|
-| `title` | Required; 3–100 characters after trimming leading and trailing whitespace |
-| `description` | Required; 1–500 characters after trimming leading and trailing whitespace |
+| `title` | Required; 5–100 characters after trimming leading and trailing whitespace |
+| `description` | Required; 15–500 characters after trimming leading and trailing whitespace |
 | `category` | Required; must match one of the predefined categories |
 | `location` | Required; 2–100 characters after trimming leading and trailing whitespace |
 | `item_date` | Required; must be a valid calendar date on or before the current date |
